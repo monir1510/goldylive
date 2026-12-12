@@ -1,0 +1,1 @@
+First release: live BAJUS gold rates, movement and target alerts, charts, Vori calculator and a home screen widget.

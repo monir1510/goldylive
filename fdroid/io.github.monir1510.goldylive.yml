@@ -1,0 +1,28 @@
+# Draft metadata for an fdroiddata merge request:
+# https://gitlab.com/fdroid/fdroiddata (copy to metadata/io.github.monir1510.goldylive.yml)
+AntiFeatures:
+  NonFreeNet:
+    en-US: Gold prices are fetched from bajus.org, with goldratebd.com as a fallback.
+Categories:
+  - Money
+License: GPL-3.0-only
+SourceCode: https://github.com/monir1510/goldylive
+IssueTracker: https://github.com/monir1510/goldylive/issues
+
+AutoName: GoldyLive
+
+RepoType: git
+Repo: https://github.com/monir1510/goldylive.git
+
+Builds:
+  - versionName: '1.0'
+    versionCode: 1
+    commit: v1.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '1.0'
+CurrentVersionCode: 1

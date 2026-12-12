@@ -1,0 +1,6 @@
+{
+  "name": "SonarDor",
+  "description": "BAJUS gold price tracker in BDT per Vori with up/down notifications, historical charts, and target price alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

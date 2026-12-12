@@ -1,0 +1,14 @@
+<p>GoldyLive tracks the official BAJUS (Bangladesh Jewellers Association) gold rates in Bangladeshi Taka per Vori (1 Vori = 11.664 g).</p>
+<p><b>Features</b></p>
+<ul>
+<li>Live rates for 22K, 21K, 18K and Traditional gold</li>
+<li>Notifications when the price moves up or down</li>
+<li>Target alerts that notify you when a category reaches your price, once or on repeat</li>
+<li>Historical charts of price changes</li>
+<li>Vori calculator</li>
+<li>Home screen widget</li>
+<li>Background checks every 15 minutes or more, set by you</li>
+</ul>
+<p>Prices come from bajus.org, with goldratebd.com as a fallback mirror. Bullion rates exclude making charges and 5% VAT.</p>
+<p>No accounts, no ads, no analytics. Everything is stored on your device.</p>
+<p>GoldyLive is not affiliated with BAJUS.</p>

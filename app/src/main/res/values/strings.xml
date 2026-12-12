@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">GoldyLive</string>
+    <string name="app_subtitle">BAJUS Gold • BDT / Vori</string>
+    <string name="nav_rates">Rates</string>
+    <string name="nav_charts">Charts</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="refresh_rates">Refresh live rates</string>
+    <string name="unit_vori_note">1 Vori = 11.664g</string>
+    <string name="gold_only_badge">Gold only • BAJUS official</string>
+    <string name="source_disclaimer">Source: bajus.org/gold-price • Bullion rates exclude making charges &amp; 5% VAT.</string>
+    <string name="enable_alerts_title">Enable price notifications</string>
+    <string name="enable_alerts_short">Get alerts when gold moves or hits your target.</string>
+    <string name="enable_alerts_desc">Allow notifications to receive instant alerts when BAJUS gold prices move up, drop down, or hit your target.</string>
+    <string name="enable_alerts_cta">Allow alerts</string>
+    <string name="background_checks_title">Keep price checks running</string>
+    <string name="background_checks_short">Allow background checks so alerts arrive on time.</string>
+    <string name="background_checks_desc">Android pauses background checks for apps you don\'t open often, so price drops can be missed for hours. Allow GoldyLive to run in the background to get alerts on time.</string>
+    <string name="background_checks_cta">Allow</string>
+    <string name="banner_why">Why?</string>
+    <string name="banner_hide">Hide</string>
+    <string name="vori_calculator">Vori calculator</string>
+    <string name="set_target_alert">Set target</string>
+    <string name="sync_now">Sync BAJUS now</string>
+    <string name="retry_sync">Retry sync</string>
+    <string name="show_details">Show details</string>
+    <string name="hide_details">Hide details</string>
+    <string name="new_target">New target</string>
+    <string name="undo">Undo</string>
+    <string name="channel_movement_name">Gold Price Movements</string>
+    <string name="channel_movement_desc">Instant alerts when BAJUS gold prices increase or decrease in BDT per Vori.</string>
+    <string name="channel_target_name">Target Price Alerts</string>
+    <string name="channel_target_desc">Personalized notifications when gold hits your target BDT per Vori price point.</string>
+    <string name="widget_description">Live BAJUS 22K gold price per Vori, with today\'s move.</string>
+    <string name="widget_loading">Loading gold rates…</string>
+</resources>
