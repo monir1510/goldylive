@@ -41,8 +41,10 @@ import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.Verified
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Paid
 import androidx.compose.material.icons.rounded.WifiOff
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalIconButton
@@ -66,6 +68,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -73,6 +76,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import com.example.BuildConfig
 import com.example.R
 import com.example.domain.format.BdtFormatter
 import com.example.domain.model.GoldCategory
@@ -195,6 +199,13 @@ private fun RatesTopBar(uiState: MainUiState, onRefreshClick: () -> Unit, modifi
         }
         val status = uiState.syncStatus
         GoldStatusPill(status)
+        var aboutOpen by rememberSaveable { mutableStateOf(false) }
+        IconButton(onClick = { aboutOpen = true }, modifier = Modifier.size(48.dp).testTag("about_button")) {
+            Icon(Icons.Rounded.Info, contentDescription = stringResource(R.string.about_open), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (aboutOpen) {
+            AboutDialog(onDismiss = { aboutOpen = false })
+        }
         FilledTonalIconButton(
             onClick = {
                 scope.launch { spin.snapTo(0f); spin.animateTo(1f, GoldMotion.expressiveDefault()) }
@@ -251,7 +262,7 @@ private fun HeroPriceCard(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        Icon(Icons.Rounded.Verified, null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Rounded.Paid, null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(16.dp))
                         Text(stringResource(R.string.gold_only_badge), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
                     }
                     Spacer(Modifier.weight(1f))
@@ -399,6 +410,39 @@ private fun ErrorDetails(raw: String) {
             )
         }
     }
+}
+
+/** Independence disclaimer, data source and privacy summary, with links to the policy and code. */
+@Composable
+private fun AboutDialog(onDismiss: () -> Unit) {
+    val uriHandler = LocalUriHandler.current
+    val privacyUrl = stringResource(R.string.privacy_policy_url)
+    val sourceUrl = stringResource(R.string.source_code_url)
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        modifier = Modifier.testTag("about_dialog"),
+        icon = { Icon(Icons.Rounded.Info, null) },
+        title = { Text(stringResource(R.string.about_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.about_disclaimer), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.about_source), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.about_privacy), style = MaterialTheme.typography.bodySmall)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    TextButton(onClick = { runCatching { uriHandler.openUri(privacyUrl) } }) {
+                        Text(stringResource(R.string.about_privacy_policy))
+                    }
+                    TextButton(onClick = { runCatching { uriHandler.openUri(sourceUrl) } }) {
+                        Text(stringResource(R.string.about_source_code))
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.about_close)) }
+        }
+    )
 }
 
 @Composable

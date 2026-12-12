@@ -6,15 +6,15 @@
     <string name="nav_alerts">Alerts</string>
     <string name="refresh_rates">Refresh live rates</string>
     <string name="unit_vori_note">1 Vori = 11.664g</string>
-    <string name="gold_only_badge">Gold only • BAJUS official</string>
-    <string name="source_disclaimer">Source: bajus.org/gold-price • Bullion rates exclude making charges &amp; 5% VAT.</string>
+    <string name="gold_only_badge">Gold only • BAJUS rates</string>
+    <string name="source_disclaimer">Source: bajus.org/gold-price • Bullion rates exclude making charges &amp; 5% VAT. GoldyLive is an independent app, not affiliated with or endorsed by BAJUS.</string>
     <string name="enable_alerts_title">Enable price notifications</string>
     <string name="enable_alerts_short">Get alerts when gold moves or hits your target.</string>
     <string name="enable_alerts_desc">Allow notifications to receive instant alerts when BAJUS gold prices move up, drop down, or hit your target.</string>
     <string name="enable_alerts_cta">Allow alerts</string>
     <string name="background_checks_title">Keep price checks running</string>
     <string name="background_checks_short">Allow background checks so alerts arrive on time.</string>
-    <string name="background_checks_desc">Android pauses background checks for apps you don\'t open often, so price drops can be missed for hours. Allow GoldyLive to run in the background to get alerts on time.</string>
+    <string name="background_checks_desc">Android pauses background checks for apps you don\'t open often, so price drops can be missed for hours. In the next screen, open Battery and choose Unrestricted (or turn off battery optimization for GoldyLive) to get alerts on time.</string>
     <string name="background_checks_cta">Allow</string>
     <string name="banner_why">Why?</string>
     <string name="banner_hide">Hide</string>
@@ -31,5 +31,15 @@
     <string name="channel_target_name">Target Price Alerts</string>
     <string name="channel_target_desc">Personalized notifications when gold hits your target BDT per Vori price point.</string>
     <string name="widget_description">Live BAJUS 22K gold price per Vori, with today\'s move.</string>
+    <string name="about_title">About GoldyLive</string>
+    <string name="about_open">About and privacy</string>
+    <string name="about_disclaimer">GoldyLive is an independent, open-source app. It is not affiliated with, endorsed by or operated by the Bangladesh Jewellers Association (BAJUS) or any government body.</string>
+    <string name="about_source">Prices are read from the public BAJUS website (bajus.org/gold-price), with goldratebd.com as a fallback. They may be delayed or differ from shop prices. Bullion rates exclude making charges and 5% VAT. Do not rely on them as financial advice.</string>
+    <string name="about_privacy">No account, no ads, no analytics, no tracking. Your alerts and price history stay on this device. The app only connects to the price websites above.</string>
+    <string name="about_privacy_policy">Privacy policy</string>
+    <string name="about_source_code">Source code (GPL-3.0)</string>
+    <string name="about_close">Close</string>
+    <string name="privacy_policy_url" translatable="false">https://github.com/monir1510/goldylive/blob/main/PRIVACY.md</string>
+    <string name="source_code_url" translatable="false">https://github.com/monir1510/goldylive</string>
     <string name="widget_loading">Loading gold rates…</string>
 </resources>

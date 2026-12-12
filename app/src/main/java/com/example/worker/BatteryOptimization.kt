@@ -1,10 +1,10 @@
 package com.example.worker
 
-import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 
@@ -24,25 +24,32 @@ object BatteryOptimization {
     }
 
     /**
-     * Opens the system "allow background activity" dialog for this app, or the battery
-     * optimization list if a device does not support the direct dialog.
+     * Opens a system screen where the user can turn off battery optimization for this app.
+     *
+     * The direct ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS dialog needs the
+     * REQUEST_IGNORE_BATTERY_OPTIMIZATIONS permission, which Google Play restricts to a few app
+     * categories, so the app sends the user to a settings screen instead. On Android 12+ the
+     * App info screen has a Battery entry ("Unrestricted"); older versions use the battery
+     * optimization list.
      */
-    @SuppressLint("BatteryLife")
     fun requestExemption(context: Context) {
-        val direct = Intent(
-            Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+        val appInfo = Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
             Uri.parse("package:${context.packageName}")
         ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        try {
-            context.startActivity(direct)
-        } catch (_: ActivityNotFoundException) {
+        val optimizationList = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val attempts = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            listOf(appInfo, optimizationList)
+        } else {
+            listOf(optimizationList, appInfo)
+        }
+        for (intent in attempts) {
             try {
-                context.startActivity(
-                    Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                )
+                context.startActivity(intent)
+                return
             } catch (_: ActivityNotFoundException) {
-                // No battery settings screen on this device; nothing more to offer.
+                // Try the next screen.
             }
         }
     }

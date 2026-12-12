@@ -11,4 +11,4 @@
 </ul>
 <p>Prices come from bajus.org, with goldratebd.com as a fallback mirror. Bullion rates exclude making charges and 5% VAT.</p>
 <p>No accounts, no ads, no analytics. Everything is stored on your device.</p>
-<p>GoldyLive is not affiliated with BAJUS.</p>
+<p>GoldyLive is an independent app. It is not affiliated with or endorsed by BAJUS (Bangladesh Jewellers Association). Prices may be delayed and are not financial advice.</p>
